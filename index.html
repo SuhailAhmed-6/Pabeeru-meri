@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine Pabeeru 💘</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    .container {
+        background: white;
+        padding: 20px;
+        border-radius: 20px;
+        max-width: 90%;
+        width: 350px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    img {
+        width: 200px;
+        max-width: 100%;
+        border-radius: 15px;
+    }
+
+    h1 {
+        margin: 15px 0;
+        font-size: 24px;
+        color: #ff4d6d;
+    }
+
+    p {
+        font-size: 18px;
+        color: #444;
+        min-height: 40px;
+    }
+
+    .buttons {
+        margin-top: 20px;
+    }
+
+    button {
+        border: none;
+        padding: 12px 20px;
+        font-size: 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+        transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+        font-size: 18px;
+    }
+
+    #noBtn {
+        background-color: #ccc;
+        color: black;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+    <!-- CHANGE GIF LINK HERE -->
+
+
+    <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGdvcGs4bHZ0cDQwaHY3aWJqOTg2YzdyYmozaGkyNDJiM3RveWMwYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KztT2c4u8mYYUiMKdJ/giphy.gif">
+
+    <h1 id="question">Will you be my Valentine Pabeeru? 💖</h1>
+    <p id="message"></p>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="yesClicked()">YES 😻</button>
+        <button id="noBtn" onclick="noClicked()">NO 😿</button>
+    </div>
+</div>
+
+<script>
+    let noCount = 0;
+    let yesSize = 18;
+
+    const noMessages = [
+        "Are you sure? ",
+        "KYAA HAII MASLA ",
+        "Pleaseee Pabeeru ",
+        "ICE CREAM KHILAUNGA ",
+        "ab daba bi do YES ",
+        "Pabeeruuu Jaan ",
+        "But :*(",
+        "Pleaseee Jaan ",
+        "I am going to die  ",
+        "Yep im dead ",
+        "ok ur talking to Senior's ghost",
+        "please babe ",
+        ":((((",
+        "PLEASE PYARE ABEERUUUU ",
+        "JAAN JAAN JAAAN PLEASEEEEEEEEEEEEEEEE "
+    ];
+
+    function noClicked() {
+        const message = document.getElementById("message");
+        const yesBtn = document.getElementById("yesBtn");
+
+        message.innerText = noMessages[noCount % noMessages.length];
+        noCount++;
+
+        yesSize += 10;
+        yesBtn.style.fontSize = yesSize + "px";
+        yesBtn.style.padding = (yesSize / 2) + "px";
+
+        if (yesSize > 100) {
+            yesBtn.style.width = "100%";
+        }
+    }
+
+    function yesClicked() {
+        const container = document.getElementById("container");
+        container.innerHTML = `
+            <h1 style="font-size:32px;color:#ff4d6d;">I LOVE YOU PABEERU ❤️</h1>
+            <p style="font-size:22px;">MWAHHHHHHHHHHHHH</p>
+        `;
+    }
+</script>
+
+</body>
+</html>
